@@ -1,0 +1,74 @@
+<?php
+ini_set('display_errors', 1);
+ini_set('display_startup_errors', 1);
+error_reporting(E_ALL);
+include('./config/config.php');
+
+$stmt = $connection->prepare("SELECT * FROM events ORDER BY date DESC LIMIT 1");
+$stmt->execute();
+$result = $stmt->get_result();
+
+if ($result && $result->num_rows > 0) {
+    $event = $result->fetch_assoc();
+} else {
+    die("Evento no encontrado.");
+}
+?>
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin />
+  <link rel="stylesheet" as="style" onload="this.rel='stylesheet'" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Noto+Sans:wght@400;500;700;900" />
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <title><?= htmlspecialchars($event['title']) ?></title>
+</head>
+<body class="bg-white min-h-screen font-[Manrope]">
+
+  <div class="p-4">
+    <img src="../../uploads/Actcomunidad1.jpg" alt="Imagen del evento" class="mb-4 w-full rounded-lg shadow" />
+
+    <h1 class="text-2xl font-bold text-[#111418] mb-2"><?= htmlspecialchars($event['title']) ?></h1>
+    <p class="text-base text-[#111418] mb-4"><?= htmlspecialchars($event['description']) ?></p>
+
+    <h3 class="text-lg font-bold text-[#111418] mb-2">Detalles del Evento</h3>
+    <ul class="text-sm text-[#111418] space-y-2">
+      <li><strong>Fecha:</strong> <?= date("F j", strtotime($event['date'])) ?> - <?= date("F j, Y", strtotime($event['untill'])) ?></li>
+      <li><strong>Ubicación:</strong> <?= htmlspecialchars($event['location']) ?></li>
+      <li><strong>Edades:</strong> <?= $event['age-from'] ?> a <?= $event['age_untill'] ?> años</li>
+      <li><strong>Sección:</strong> <?= htmlspecialchars($event['section']) ?></li>
+      <li><strong>Cierre de Inscripción:</strong> <?= date("F j, Y", strtotime($event['untill'])) ?></li>
+    </ul>
+
+    <h3 class="text-lg font-bold text-[#111418] mt-6 mb-2">Costos</h3>
+    <ul class="text-sm text-[#111418] space-y-2">
+      <li><strong>Inscripción:</strong> <?= number_format($event['cost'], 0, ',', '.') ?> COP</li>
+      <?php if ($event['incl-trans']): ?>
+      <li><strong>Incluye transporte</strong></li>
+      <?php endif; ?>
+      <?php if ($event['incl-comida']): ?>
+      <li><strong>Incluye alimentación</strong></li>
+      <?php endif; ?>
+    </ul>
+
+    <h3 class="text-lg font-bold text-[#111418] mt-6 mb-2">Información del Scout</h3>
+    <form method="POST" class="space-y-4 max-w-md">
+      <label class="block">
+        <span class="block text-[#111418] font-medium">Nombre del Niño</span>
+        <input type="text" name="name" class="form-input mt-1 w-full rounded border border-gray-300 p-2" required />
+      </label>
+      <label class="block">
+        <span class="block text-[#111418] font-medium">Edad</span>
+        <input type="number" name="age" class="form-input mt-1 w-full rounded border border-gray-300 p-2" required />
+      </label>
+      <label class="block">
+        <span class="block text-[#111418] font-medium">Información médica</span>
+        <textarea name="medical" class="form-textarea mt-1 w-full rounded border border-gray-300 p-2"></textarea>
+      </label>
+      <button type="submit" class="bg-blue-600 text-white font-bold py-2 px-4 rounded hover:bg-blue-700 w-full">Registrar</button>
+    </form>
+  </div>
+</body>
+</html>
+

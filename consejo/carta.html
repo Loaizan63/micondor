@@ -1,0 +1,74 @@
+<style>
+    body { font-family: DejaVu Sans, sans-serif; font-size: 12px; line-height: 1.6; padding: 30px; color: #000; }
+    .firma { text-align: center; margin-top: 30px; }
+    .bold { font-weight: bold; }
+    .code-box { background: #1c190d; color: #fff; padding: 15px; text-align: center; font-weight: bold; border-radius: 8px; font-size: 20px; margin-top: 30px; }
+  </style>
+
+  <p class='bold'>$lugarFecha</p>
+  <p>Señores<br>
+  GRUPO SCOUT CÓNDORES 123<br>
+  Ciudad</p>
+
+  <p>Con la presente yo <strong>{$parent['name']}</strong>, identificad@ con C.C. <strong>{$parent['cc']}</strong>,
+  madre/padre de familia y/o acudiente de <strong>{$scout['Name']} {$scout['Last_name']}</strong>, integrante de la rama <strong>{$ramaTexto}</strong>,
+  autorizo a mi hij@ y/o acudido para que asista al evento <strong>{$event['title']}</strong>,
+  actividad preparada por el equipo de Jefatura de <strong>{$eventoseccion}</strong>, a realizarse en <strong>{$event['location']}</strong>,
+  del <strong>$diaInicio</strong> al <strong>$diaFin</strong> de <strong>$mesEvento</strong> del presente año.</p>
+
+  <p>Tengo claro que la hora y día de encuentro para la actividad es el <strong>" . fechaSoloFecha($event['date']) . "</strong>, lugar <strong>por confirmar</strong>, y que el regreso está programado para el día <strong>" . fechaSoloFecha($event['untill']) . "</strong> en el mismo lugar.</p>
+
+  <p>De igual forma, autorizo a la Jefatura del Grupo Scout “Cóndores 123” que acompaña los jóvenes para que actúe de la manera más adecuada si llegare a presentarse alguna eventualidad,
+  exonero a la misma de toda responsabilidad. Los gastos que surjan de su atención hospitalaria y/o cirugía, serán asumidos por la póliza que otorga la ASC
+  o la EPS del menor.</p>
+
+  <p>Declaro conocer el programa y las actividades a realizar dentro del evento y que la autorización que doy es de libre decisión.</p>
+
+  <div class='code-box'>Código de Autorización: $autId</div>
+<div style='position: absolute; bottom: 30px; right: 30px; text-align: center; font-size: 10px;'>
+  <img src='https://api.qrserver.com/v1/create-qr-code/?data=<?= urlencode($hashLink) ?>&size=100x100' width='100' height='100' alt='Código QR'><br>
+  Verificación digital
+</div>
+
+  <div class='firma'>
+    <img src='$firmaImg' height='80'><br>
+    <p>__________________________________<br>
+    Firma Padre/Madre de familia y/o Acudiente</p>
+    <p>C.C. {$parent['cc']}<br>
+    Nombres y apellidos: {$parent['name']}<br>
+    Teléfono de contacto: {$parent['cel']}</p>
+  </div>
+  
+  
+  <html>
+        <head>
+          <style>
+            body { font-family: Arial, sans-serif; background-color: #fcfbf8; }
+            .container { max-width: 600px; margin: auto; background: #fff; padding: 20px; border-radius: 10px; }
+            .header { background-color: #ffe500; padding: 15px; text-align: center; border-radius: 10px 10px 0 0; }
+            .header img { width: 80px; }
+            .content { padding: 20px; color: #1c190d; font-size: 16px; }
+            .code-box { background: #1c190d; color: #fff; padding: 15px; text-align: center; font-weight: bold; border-radius: 8px; font-size: 20px; }
+            .footer { font-size: 12px; color: #666; text-align: center; padding: 15px; }
+          </style>
+        </head>
+        <body>
+          <div class="container">
+            <div class="header">
+              <img src="https://loaiza.cloud/uploads/logo-simplificado.png" alt="Mi Cóndor" />
+              <h2>Inscripción a Evento</h2>
+            </div>
+            <div class="content">
+              <p>Hola <strong>' . htmlspecialchars($parent['name']) . '</strong>,</p>
+              <p>La inscripción de tu hijo(a) <strong>' . htmlspecialchars($scout['Name']) . '</strong> al evento <strong>' . htmlspecialchars($event['title']) . '</strong> fue exitosa.</p>
+              <p><strong>📍 Lugar:</strong> ' . htmlspecialchars($event['location']) . '<br>
+              <strong>📅 Fecha:</strong> ' . fechaFormateada($event['date']) . ' al ' . fechaFormateada($event['untill']) . '</p>
+              <p class="code-box">Código de Autorización: ' . $autId . '</p>
+              <p>¡Nos vemos pronto! Siempre Listo.</p>
+            </div>
+            <div class="footer">
+              &copy; 2025 Grupo Scout Cóndores 123 · <a href="https://www.loaiza.cloud">Mi Cóndor</a>
+            </div>
+          </div>
+        </body>
+      </html>
